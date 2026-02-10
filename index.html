@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>যেদিন আমি তোমাকে বেছে নিয়েছিলাম ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Hind Siliguri', sans-serif;
+  background: linear-gradient(180deg, #ff9a9e, #fad0c4, #fbc2eb);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 70px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Intro text */
+.line {
+  font-size: 1.9em;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scroll hint */
+.scroll-hint {
+  margin-top: 40px;
+  font-size: 1.1em;
+  opacity: 0.8;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* Special text */
+.special {
+  font-size: 2.4em;
+  margin-top: 25px;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Gallery */
+.gallery img {
+  width: 100%;
+  max-width: 90vw;
+  border-radius: 22px;
+  margin: 35px auto;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.gallery img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Final text */
+.final {
+  font-size: 2em;
+  line-height: 1.6;
+  padding: 0 10px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1.2s ease;
+}
+
+.final.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Emoji rain */
+.emoji {
+  position: fixed;
+  top: -10%;
+  font-size: 22px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Section 1 -->
+<section>
+  <div class="line reveal">কিছু কিছু মুহূর্ত সবকিছু বদলে দেয়।</div>
+  <div class="line reveal">আমার জীবনে সেই দিনটা ছিল ১২ই ফেব্রুয়ারি।</div>
+  <div class="line reveal">যেদিন আমি তোমাকেই বেছে নিয়েছিলাম,Onu❤️।</div>
+
+  <div class="line reveal">Ailaaaabuuu💋</div>
+
+  <div class="scroll-hint">⬇ নিচে নামাও</div>
+</section>
+
+<!-- Section 2 -->
+<section class="gallery">
+  <img src="1.jpg" class="reveal">
+  <img src="2.jpg" class="reveal">
+  <img src="3.jpg" class="reveal">
+</section>
+
+<!-- Section 3 -->
+<section>
+  <div class="final reveal">
+    আমি শুধু প্রেমে পড়িনি,<br>
+    আমি তোমার মাঝেই আমার চিরকালের ঠিকানা পেয়েছি।<br><br>
+    যত পথই আসুক সামনে,<br>
+    প্রতিদিন আমি আবারও তোমাকেই বেছে নেব। ❤️<br>
+    <br>
+    -Dev "Tmr Habla"
+  </div>
+</section>
+
+<script>
+/* Reveal on scroll */
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+
+      // start emoji rain when gallery shows
+      if (entry.target.tagName === 'IMG') {
+        startEmojis();
+      }
+    }
+  });
+}, { threshold: 0.3 });
+
+reveals.forEach(el => observer.observe(el));
+
+/* Emoji rain */
+let emojiStarted = false;
+function startEmojis() {
+  if (emojiStarted) return;
+  emojiStarted = true;
+
+  const emojis = ["❤️","💖","💗","💕","💋","✨"];
+  setInterval(() => {
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (4 + Math.random() * 2) + "s";
+    document.body.appendChild(emoji);
+
+    setTimeout(() => emoji.remove(), 6000);
+  }, 600);
+}
+</script>
+
+</body>
+</html>
